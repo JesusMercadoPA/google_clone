@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Establece el set de caracteres a UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configuración inicial para la responsividad -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titulo de la pagina -->
+    <title>Google Clone</title>
+    <!-- Iconos de google -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Tailwind -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex flex-col min-h-screen items-center justify-center">
+
+    <header class="absolute top-4 right-4 space-x-4 text-sm text-gray-950">
+        <a href="#" class="hover:underline">Gmail</a>
+        <a href="#" class="hover:underline">Imágenes</a>
+    </header>
+
+    <main class="flex flex-col items-center justify-center">
+        <img src="https://www.google.com/logos/doodles/2025/seasonal-holidays-2025-6753651837110711.2-law.gif"
+             alt="Google"
+             class="mb-8 w-120 mx-auto">
+
+        <div class="flex items-center w-full max-w-lg border rounded-full px-4 py-2 bg-white">
+            <input
+                id="searchInput"
+                type="text"
+                class="flex-1 outline-none"
+                autofocus
+            >
+        </div>
+
+        <div class="flex gap-4 mt-6">
+            <button
+                id="searchBtn"
+                class="bg-gray-100 px-4 py-2 rounded hover:bg-gray-200 transition">
+                Buscar con Google
+            </button>
+
+            <button
+                id="luckyBtn"
+                class="bg-gray-100 px-4 py-2 rounded hover:bg-gray-200 transition">
+                Voy a tener suerte
+            </button>
+        </div>
+    </main>
+
+    <script>
+        const input = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const luckyBtn = document.getElementById("luckyBtn");
+
+        function buscar() {
+            const query = input.value.trim();
+            if (query !== "") {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Click en botón buscar
+        searchBtn.addEventListener("click", buscar);
+
+        // Presionar Enter
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                buscar();
+            }
+        });
+
+        // Voy a tener suerte
+        luckyBtn.addEventListener("click", () => {
+            const query = input.value.trim();
+            if (query !== "") {
+                window.location.href = `https://www.google.com/search?btnI=1&q=${encodeURIComponent(query)}`;
+            }
+        });
+    </script>
+
+</body>
+</html>
